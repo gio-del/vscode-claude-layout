@@ -1,0 +1,75 @@
+{
+  "name": "claude-layout",
+  "displayName": "Claude Layout",
+  "description": "Opens every window with the explorer on the left and Claude Code running in a terminal on the right; external launchers can ask it to resume a session.",
+  "version": "0.4.0",
+  "publisher": "gio-del",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gio-del/vscode-claude-layout.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gio-del/vscode-claude-layout/issues"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "terminal",
+    "layout",
+    "ai"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.js",
+  "scripts": {
+    "test": "NODE_PATH=test/node_modules node --test test/extension.test.js",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeLayout.apply",
+        "title": "Claude Layout: Apply layout"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Layout",
+      "properties": {
+        "claudeLayout.openOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Apply the layout and start Claude when a window opens. Launch requests are honoured either way."
+        },
+        "claudeLayout.panelPosition": {
+          "type": "string",
+          "enum": [
+            "right",
+            "bottom",
+            "left"
+          ],
+          "default": "right",
+          "description": "Where the panel with the Claude terminal goes."
+        },
+        "claudeLayout.closeSecondarySideBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Close the secondary side bar, so the Claude terminal gets the space."
+        },
+        "claudeLayout.command": {
+          "type": "string",
+          "default": "claude",
+          "scope": "application",
+          "description": "Command started in the terminal. User settings only: a workspace cannot change it."
+        }
+      }
+    }
+  }
+}
