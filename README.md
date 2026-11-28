@@ -10,9 +10,17 @@ It also gives scripts and launchers a safe way to say *"open this folder and res
 
 About 150 lines of plain JavaScript, no dependencies, no network, no telemetry.
 
+> **Unofficial.** A community extension, not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+
 ## Install
 
-Download `claude-layout-<version>.vsix` from the [latest release](https://github.com/gio-del/vscode-claude-layout/releases/latest), then:
+From the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=gio-del.claude-layout): search for **Claude Layout** in the Extensions view, or
+
+```sh
+code --install-extension gio-del.claude-layout
+```
+
+Or download `claude-layout-<version>.vsix` from the [latest release](https://github.com/gio-del/vscode-claude-layout/releases/latest), then:
 
 ```sh
 code --install-extension claude-layout-<version>.vsix
@@ -75,6 +83,8 @@ code --new-window "$ws"
 npm test          # unit tests, with a stub of the VS Code API
 npm run package   # builds the .vsix with @vscode/vsce
 ```
+
+Releases: bump `version` in `package.json`, add a line to `CHANGELOG.md`, then create a GitHub release tagged `v<version>`. The `publish` workflow tests, builds, attaches the `.vsix` to the release and publishes it to the Marketplace (Trusted Publishing, no stored token).
 
 ## License
 

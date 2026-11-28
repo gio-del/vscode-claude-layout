@@ -1,0 +1,30 @@
+name: publish
+# On every GitHub release: test, build the .vsix, attach it to the release and publish it to the
+# VS Code Marketplace with Trusted Publishing (OIDC, no stored token). The release tag must be
+# v<version in package.json>.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # attach the .vsix to the release
+      id-token: write   # Marketplace Trusted Publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tag matches package.json
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm test
+      - run: npx --yes @vscode/vsce package
+      - name: Attach the .vsix to the release
+        run: gh release upload "$GITHUB_REF_NAME" ./*.vsix --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish to the VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --oidc --packagePath ./*.vsix

@@ -1,10 +1,16 @@
 {
   "name": "claude-layout",
   "displayName": "Claude Layout",
-  "description": "Opens every window with the explorer on the left and Claude Code running in a terminal on the right; external launchers can ask it to resume a session.",
-  "version": "0.4.0",
+  "description": "Unofficial. Opens every window with the explorer on the left and Claude Code running in a terminal on the right; external launchers can ask it to resume a session.",
+  "version": "0.4.1",
   "publisher": "gio-del",
   "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1c222d",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/gio-del/vscode-claude-layout#readme",
   "repository": {
     "type": "git",
     "url": "https://github.com/gio-del/vscode-claude-layout.git"
